@@ -257,6 +257,15 @@ class FlutterSf380rPrinterPlugin: FlutterPlugin, MethodCallHandler {
         }
       }
 
+      "isConnected" -> {
+        try {
+          val status = bluetoothOperation.isConnected()
+          result.success(status)
+        } catch (e: Exception) {
+          result.error("STATUS_ERROR", e.message, null)
+        }
+      }
+
       "setEncoding" -> {
         val encoding = call.argument<String>("encoding") ?: "gbk"
         try {

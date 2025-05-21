@@ -5,14 +5,17 @@ import android.content.Context
 
 import android.graphics.BitmapFactory
 import android.os.Handler
+import android.util.Log
 import com.mht.print.sdk.Barcode
 import com.mht.print.sdk.PrinterConstants
 import com.mht.print.sdk.PrinterInstance
 import com.mht.print.sdk.Table
+import com.mht.print.sdk.util.Utils
 
 
 class BluetoothOperation(
         private val context: Context,
+//        private val device: BluetoothDevice,
         private val handler: Handler
 ) {
     private var printerInstance: PrinterInstance? = null
@@ -30,11 +33,17 @@ class BluetoothOperation(
     }
 
     fun isConnected(): Boolean {
-        return printerInstance?.isConnected ?: false
+        return printerInstance?.isConnected == true
     }
 
     fun disconnect() {
-        printerInstance?.closeConnection()
+        Log.d("PRINTER INSTANCE",printerInstance.toString())
+
+        if (printerInstance != null) {
+            Log.d("PRINTER CLOSE", true.toString())
+            printerInstance!!.closeConnection()
+        }
+
         printerInstance = null
     }
 
@@ -300,6 +309,55 @@ class BluetoothOperation(
     }
 
     fun getPrinterStatus(): Int {
-        return printerInstance?.printerStatus ?: -1
+        var currentPrinterState = -1
+
+        var byteThis = printerInstance?.read()
+        var hexString = Utils.bytesToHexString(byteThis)
+        Log.d("hexString???", hexString)
+        var printerStatus = hexString.takeLast(2)
+
+
+        var printerStatus2 = printerInstance?.printerStatus2 ?: "null"
+        Log.d("PrinterStatus2", printerStatus2)
+
+        if (printerStatus2 == "12") {
+            // READY TO PRINT
+            currentPrinterState = 0
+        } else if (printerStatus2 == "null") {
+            // DISCONNECTED TO PRINTER
+            currentPrinterState = -1
+        } else {
+            if (hexString == "null") {
+                // PRINTER LID IS OPEN OR PRINTER IS OUT OF PAPER
+                currentPrinterState = 3
+            } else {
+                when (printerStatus) {
+                    // OUT OF PAPER
+                    "00" -> currentPrinterState = 1
+                    // LID IS OPENED
+                    "02" -> currentPrinterState = 2
+                    // PRINTER LID IS OPEN OR PRINTER IS OUT OF PAPER
+                    "01" -> currentPrinterState = 3
+                }
+            }
+        }
+
+//        if (hexString.length != 2) {
+//            if (printerStatus2 == "12") {
+//                currentPrinterState = 0
+//            } else if (printerStatus2 == "未知") {
+//                currentPrinterState = 1
+//            } else {
+//                currentPrinterState = -1
+//            }
+//
+//        } else {
+//            when (hexString) {
+//                "00"
+//            }
+//        }
+
+
+        return currentPrinterState
     }
 }

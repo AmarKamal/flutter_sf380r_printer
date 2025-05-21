@@ -18,6 +18,7 @@ class FlutterSf380rPrinter {
   static const int STATUS_READY = 0;
   static const int STATUS_OUT_OF_PAPER = 1;
   static const int STATUS_OPEN_LID = 2;
+  static const int STATUS_OUT_OF_PAPER_OR_OPEN_LID = 3;
   static const int STATUS_ERROR = -1;
 
   // Barcode type constants
@@ -83,6 +84,10 @@ class FlutterSf380rPrinter {
 
   Future<bool> connectBluetooth(String address) {
     return FlutterSf380rPrinterPlatform.instance.connectBluetooth(address);
+  }
+
+  Future<bool> isConnected() {
+    return FlutterSf380rPrinterPlatform.instance.isConnected();
   }
 
   Future<bool> disconnect() {

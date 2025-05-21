@@ -81,6 +81,11 @@ class MethodChannelFlutterSf380rPrinter extends FlutterSf380rPrinterPlatform {
   }
 
   @override
+  Future<bool> isConnected() async {
+    return await methodChannel.invokeMethod('isConnected');
+  }
+
+  @override
   Future<bool> disconnect() async {
     return await methodChannel.invokeMethod('disconnect');
   }
