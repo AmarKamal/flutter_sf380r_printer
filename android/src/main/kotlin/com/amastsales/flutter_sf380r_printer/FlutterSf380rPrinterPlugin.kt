@@ -134,6 +134,15 @@ class FlutterSf380rPrinterPlugin: FlutterPlugin, MethodCallHandler {
 
           val device = bluetoothAdapter.getRemoteDevice(address)
           val connected = bluetoothOperation.connectPrinter(device)
+
+          if (connected) {
+            bluetoothOperation.saveConnectedPrinter(
+              id = device.address,
+              name = device.name ?: "Unknown Printer",
+              address = device.address
+            )
+          }
+
           result.success(connected)
         } catch (e: Exception) {
           result.error("CONNECTION_ERROR", e.message, null)
@@ -143,6 +152,8 @@ class FlutterSf380rPrinterPlugin: FlutterPlugin, MethodCallHandler {
       "disconnect" -> {
         try {
           bluetoothOperation.disconnect()
+          bluetoothOperation.removeConnectedPrinter()
+
           result.success(true)
         } catch (e: Exception) {
           result.error("DISCONNECT_ERROR", e.message, null)
@@ -270,6 +281,16 @@ class FlutterSf380rPrinterPlugin: FlutterPlugin, MethodCallHandler {
         val encoding = call.argument<String>("encoding") ?: "gbk"
         try {
           val success = bluetoothOperation.setEncoding(encoding)
+          result.success(success)
+        } catch (e: Exception) {
+          result.error("ENCODING_ERROR", e.message, null)
+        }
+      }
+
+      // get current connected printer details (id, name, address)
+      "getConnectedPrinter" -> {
+        try {
+          val success = bluetoothOperation.getConnectedPrinter()
           result.success(success)
         } catch (e: Exception) {
           result.error("ENCODING_ERROR", e.message, null)

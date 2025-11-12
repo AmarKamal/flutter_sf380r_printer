@@ -164,6 +164,10 @@ class FlutterSf380rPrinter {
   Future<int> getPrinterStatus() {
     return FlutterSf380rPrinterPlatform.instance.getPrinterStatus();
   }
+  
+  Future<Map<String, dynamic>> getConnectedPrinter() {
+    return FlutterSf380rPrinterPlatform.instance.getConnectedPrinter();
+  }
 
   Future<bool> setEncoding(String encoding) {
     return FlutterSf380rPrinterPlatform.instance.setEncoding(encoding);

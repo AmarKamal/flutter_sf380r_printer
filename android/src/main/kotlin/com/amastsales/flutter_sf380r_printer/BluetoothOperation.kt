@@ -20,6 +20,8 @@ class BluetoothOperation(
 ) {
     private var printerInstance: PrinterInstance? = null
 
+    private var connectedPrinter: MutableMap<String, Any?>? = null
+
     fun connectPrinter(device: BluetoothDevice): Boolean {
         return try {
             printerInstance = PrinterInstance(context, device, handler)
@@ -359,5 +361,21 @@ class BluetoothOperation(
 
 
         return currentPrinterState
+    }
+
+    fun getConnectedPrinter(): Map<String, Any?> {
+        return connectedPrinter ?: emptyMap()
+    }
+
+    fun saveConnectedPrinter(id: String, name: String, address: String) {
+        connectedPrinter = mutableMapOf(
+            "id" to id,
+            "name" to name,
+            "address" to address
+        )
+    }
+
+    fun removeConnectedPrinter() {
+        connectedPrinter?.clear()
     }
 }

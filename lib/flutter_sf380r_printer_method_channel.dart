@@ -170,6 +170,11 @@ class MethodChannelFlutterSf380rPrinter extends FlutterSf380rPrinterPlatform {
     return await methodChannel.invokeMethod('getPrinterStatus');
   }
 
+  @override
+  Future<Map<String, dynamic>> getConnectedPrinter() async {
+    return await methodChannel.invokeMethod('getConnectedPrinter');
+  }
+
 
   @override
   void registerPrinterConnectedCallback(Function callback) {

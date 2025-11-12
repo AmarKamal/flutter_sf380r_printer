@@ -83,6 +83,10 @@ abstract class FlutterSf380rPrinterPlatform extends PlatformInterface {
   Future<int> getPrinterStatus() {
     throw UnimplementedError('getPrinterStatus() has not been implemented.');
   }
+  
+  Future<Map<String, dynamic>> getConnectedPrinter() {
+    throw UnimplementedError('getConnectedPrinter() has not been implemented.');
+  }
 
   Future<bool> setEncoding(String encoding) {
     throw UnimplementedError('setEncoding() has not been implemented.');
